@@ -1,0 +1,256 @@
+FinTech Analytics Platform — Enterprise Payments Intelligence & Fraud Monitoring System
+
+A production-grade full-stack fintech analytics platform designed to simulate real-world payment intelligence systems used by companies like Mastercard and Visa.
+
+The platform processes large-scale transaction data, performs fraud analytics, generates business KPIs, and exposes real-time dashboards through a scalable analytics architecture.
+
+Overview
+
+This project demonstrates end-to-end capabilities across:
+
+Data Engineering
+Machine Learning Analytics
+ETL Pipelines
+Backend API Development
+Business Intelligence
+Dashboard Engineering
+Fraud Detection Analytics
+Containerized Deployment
+
+The system ingests and transforms 100K+ synthetic payment transactions into analytics-ready datasets optimized for operational reporting and fraud intelligence workflows.
+
+Architecture
+fintech-analytics/
+│
+├── frontend/                  # Next.js Analytics Dashboard
+│   ├── Charts & KPI Widgets
+│   ├── Fraud Monitoring UI
+│   └── Transaction Analytics
+│
+├── backend/
+│   ├── app/                   # FastAPI REST APIs
+│   ├── analytics/             # Power BI SQL Views
+│   ├── etl/                   # Pandas ETL Pipeline
+│   ├── scripts/               # Synthetic Data Generator
+│   └── database models
+│
+├── data/
+│   └── raw transaction datasets
+│
+├── docker-compose.yml         # Multi-container orchestration
+└── README.md
+Core Features
+Real-Time Payments Analytics Dashboard
+
+Interactive enterprise dashboard built using:
+
+Next.js 15
+Tailwind CSS
+Recharts
+Framer Motion
+
+Features:
+
+Transaction KPIs
+Daily payment trends
+Fraud monitoring
+Merchant analytics
+Revenue visualization
+Customer activity insights
+Enterprise ETL Pipeline
+
+Automated ETL workflow developed using:
+
+Python
+Pandas
+SQLAlchemy
+PostgreSQL
+
+Pipeline capabilities:
+
+Data extraction from raw transaction datasets
+Data cleansing and normalization
+Type casting and validation
+Merchant risk-score calculation
+Customer segmentation
+Batch transaction loading
+Fraud alert generation
+ETL Workflow
+Raw CSV Data
+     ↓
+Extract
+     ↓
+Transform
+     ↓
+Data Validation
+     ↓
+Risk Scoring
+     ↓
+Relational Modeling
+     ↓
+PostgreSQL Warehouse
+     ↓
+Analytics Views / APIs
+Fraud Detection & Risk Analytics
+
+The platform simulates enterprise-grade fraud monitoring workflows by:
+
+Identifying high-risk merchants
+Detecting anomalous transaction patterns
+Calculating fraud velocity metrics
+Generating fraud alerts dynamically
+Monitoring fraud rates through analytics dashboards
+Fraud Logic Includes
+High-value transaction detection
+Merchant fraud-rate scoring
+Fraud-volume aggregation
+Hourly fraud heatmaps
+Transaction anomaly monitoring
+Data Engineering Highlights
+Synthetic Transaction Engine
+
+Custom transaction generator capable of producing:
+
+100,000+ payment records
+Realistic merchant distributions
+Fraud scenarios
+Temporal transaction patterns
+Customer behavioral simulations
+
+Generated fields include:
+
+transaction_id
+merchant_id
+customer_id
+amount
+timestamp
+status
+fraud flags
+Database Design
+
+Relational PostgreSQL schema optimized for analytics workloads.
+
+Entities:
+
+Customers
+Merchants
+Transactions
+Fraud Alerts
+ETL Logs
+Power BI Analytics Views
+
+Optimized SQL views created for BI tooling integration.
+
+Included Views
+View	Purpose
+vw_powerbi_daily_trends	Daily transaction analytics
+vw_powerbi_merchant_performance	Merchant revenue & fraud KPIs
+vw_powerbi_customer_clv	Customer lifetime value analysis
+vw_powerbi_hourly_heatmap	Fraud velocity monitoring
+REST API Layer
+
+FastAPI backend exposing analytics endpoints.
+
+Sample Endpoints
+GET /health
+GET /api/v1/analytics/kpis
+GET /api/v1/analytics/daily-trends
+GET /api/v1/analytics/merchant-performance
+Backend Features
+FastAPI REST architecture
+SQLAlchemy ORM
+JWT-ready authentication structure
+Redis-ready caching support
+Structured logging
+CORS configuration
+Dockerized deployment
+Tech Stack
+Backend
+Python
+FastAPI
+SQLAlchemy
+PostgreSQL
+Redis
+Pandas
+Frontend
+Next.js 15
+TypeScript
+Tailwind CSS
+Recharts
+Framer Motion
+Data & Analytics
+Power BI
+Advanced SQL
+ETL Pipelines
+Fraud Analytics
+DevOps & Infrastructure
+Docker
+Docker Compose
+pgAdmin
+Business Use Cases
+
+This platform demonstrates practical applications in:
+
+Payment intelligence
+Fraud monitoring
+Merchant risk analysis
+Customer analytics
+KPI reporting
+Fintech operational dashboards
+Transaction observability
+
+Potential enterprise applications include:
+
+Banking analytics systems
+Payment gateway monitoring
+Risk intelligence platforms
+Transaction anomaly detection
+Executive BI dashboards
+Performance & Scalability
+
+The system is designed with scalability considerations including:
+
+Batch database inserts
+Containerized microservice-style architecture
+Redis-ready caching
+SQL analytics optimization
+Modular ETL processing
+Decoupled frontend/backend architecture
+Local Development Setup
+Prerequisites
+Docker
+Docker Compose
+Python 3.11+
+Node.js 18+
+Run the Platform
+1. Clone Repository
+git clone <repository-url>
+cd fintech-analytics
+2. Start Infrastructure
+docker-compose up --build
+3. Generate Transaction Dataset
+docker-compose exec backend python -m scripts.generate_data
+4. Run ETL Pipeline
+docker-compose exec backend python -m etl.pipeline
+Platform Access
+Service	URL
+Frontend Dashboard	http://localhost:3000
+FastAPI Docs	http://localhost:8000/docs
+pgAdmin	http://localhost:5050
+Project Highlights
+Built end-to-end fintech analytics architecture
+Processed 100K+ payment transactions
+Developed enterprise-style fraud monitoring workflows
+Created analytics-ready SQL warehouse views
+Implemented scalable ETL processing
+Integrated modern full-stack frontend architecture
+Containerized complete infrastructure using Docker
+Future Improvements
+Real-time Kafka streaming ingestion
+ML-based fraud scoring engine
+Role-based access control
+Airflow orchestration
+Cloud deployment (AWS/GCP/Azure)
+CI/CD pipelines
+Advanced anomaly detection models
+WebSocket live transaction feeds
