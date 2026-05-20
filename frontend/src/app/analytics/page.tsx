@@ -57,10 +57,10 @@ export default function AnalyticsPage() {
     setLoading(true);
     try {
       const [trendsRes, merchantsRes, clvRes, heatmapRes] = await Promise.all([
-        fetch("http://localhost:8000/api/v1/analytics/daily-trends").then(res => res.json()),
-        fetch("http://localhost:8000/api/v1/analytics/merchant-performance").then(res => res.json()),
-        fetch("http://localhost:8000/api/v1/analytics/customer-clv").then(res => res.json()),
-        fetch("http://localhost:8000/api/v1/analytics/hourly-heatmap").then(res => res.json())
+        fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'}/api/v1/analytics/daily-trends`).then(res => res.json()),
+        fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'}/api/v1/analytics/merchant-performance`).then(res => res.json()),
+        fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'}/api/v1/analytics/customer-clv`).then(res => res.json()),
+        fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'}/api/v1/analytics/hourly-heatmap`).then(res => res.json())
       ]);
 
       setTrends(trendsRes.data || []);

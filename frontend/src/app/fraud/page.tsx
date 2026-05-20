@@ -38,8 +38,8 @@ export default function FraudPage() {
     try {
       // Fetch both active and resolved alerts to calculate rates
       const [activeRes, resolvedRes] = await Promise.all([
-        fetch("http://localhost:8000/api/v1/fraud/alerts?resolved=false&limit=50"),
-        fetch("http://localhost:8000/api/v1/fraud/alerts?resolved=true&limit=50")
+        fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'}/api/v1/fraud/alerts?resolved=false&limit=50`),
+        fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'}/api/v1/fraud/alerts?resolved=true&limit=50`)
       ]);
       
       const activeData = await activeRes.json();
@@ -57,7 +57,7 @@ export default function FraudPage() {
   const fetchRules = useCallback(async () => {
     setLoadingRules(true);
     try {
-      const res = await fetch("http://localhost:8000/api/v1/fraud/rules");
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'}/api/v1/fraud/rules`);
       const data = await res.json();
       setRules(data.data || []);
     } catch (err) {
@@ -74,7 +74,7 @@ export default function FraudPage() {
 
   const handleResolveAlert = async (alertId: number) => {
     try {
-      const res = await fetch(`http://localhost:8000/api/v1/fraud/alerts/${alertId}/resolve`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'}/api/v1/fraud/alerts/${alertId}/resolve`, {
         method: "POST"
       });
       if (res.ok) {
@@ -89,7 +89,7 @@ export default function FraudPage() {
 
   const handleToggleRule = async (ruleId: string) => {
     try {
-      const res = await fetch(`http://localhost:8000/api/v1/fraud/rules/${ruleId}/toggle`, {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'}/api/v1/fraud/rules/${ruleId}/toggle`, {
         method: "POST"
       });
       if (res.ok) {

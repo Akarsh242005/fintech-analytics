@@ -27,7 +27,7 @@ export default function TransactionsPage() {
     setLoading(true);
     try {
       const skip = (page - 1) * limit;
-      let url = `http://localhost:8000/api/v1/transactions?skip=${skip}&limit=${limit}`;
+      let url = `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'}/api/v1/transactions?skip=${skip}&limit=${limit}`;
       if (searchTerm) url += `&search=${encodeURIComponent(searchTerm)}`;
       if (statusFilter) url += `&status=${statusFilter}`;
       if (riskFilter) url += `&risk=${riskFilter}`;

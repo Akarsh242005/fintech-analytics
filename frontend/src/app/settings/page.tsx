@@ -26,7 +26,7 @@ export default function SettingsPage() {
   const fetchLogs = useCallback(async () => {
     setLoadingLogs(true);
     try {
-      const res = await fetch("http://localhost:8000/api/v1/etl/logs");
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'}/api/v1/etl/logs`);
       const data = await res.json();
       setLogs(data.data || []);
     } catch (err) {
@@ -44,7 +44,7 @@ export default function SettingsPage() {
     setRunningETL(true);
     setEtlMessage("Starting data generator (10,000 txns)...");
     try {
-      const res = await fetch("http://localhost:8000/api/v1/etl/run", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'}/api/v1/etl/run`, {
         method: "POST"
       });
       const data = await res.json();
